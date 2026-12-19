@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f4">
+<title>StudySprint — Smart Study Planner</title>
+<style>
+:root{--bg:#f5f7f4;--panel:#fff;--ink:#17251f;--muted:#718078;--line:#e4ebe5;--green:#267653;--green2:#dff0e5;--amber:#fff4db;--red:#fff0ed;--shadow:0 10px 35px rgba(25,55,39,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:26px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:#173e30;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:21px;margin:0;letter-spacing:-.6px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.date-label{color:var(--muted);font-size:13px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:22px 0}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h2{font-size:30px;line-height:1.15;margin:7px 0 6px;letter-spacing:-1.1px}.hero p{margin:0;color:var(--muted)}.primary{border:0;background:#1f6547;color:white;border-radius:12px;padding:12px 17px;font-weight:700;box-shadow:0 5px 14px #1f654726}.primary:hover{background:#174d36}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.metric-icon{width:32px;height:32px;border-radius:10px;background:#edf5ef;display:grid;place-items:center;color:var(--green);font-size:16px}.metric-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:12px 0 1px}.metric-note{font-size:12px;color:var(--muted)}.section-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:15px;margin-top:16px}.card h3{font-size:15px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.progress-track{height:10px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:13px 0 8px}.progress-fill{height:100%;background:#2b855b;border-radius:20px;transition:width .25s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.chart{display:flex;align-items:flex-end;gap:13px;height:155px;padding:8px 3px 0;border-bottom:1px solid var(--line)}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}.bar-value{font-size:11px;color:var(--muted)}.bar{width:min(42px,75%);min-height:3px;background:#8ab99b;border-radius:7px 7px 2px 2px}.bar-label{font-size:11px;color:var(--muted);white-space:nowrap}.alerts{display:grid;gap:9px}.alert{padding:12px 13px;border-radius:12px;background:var(--amber);font-size:13px;display:flex;gap:10px;align-items:flex-start}.alert.good{background:#e9f5ed}.alert .symbol{font-size:16px}.bottom-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:15px;margin-top:15px}.subject-list{display:grid;gap:13px}.subject-row{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;font-size:12px}.subject-track{height:8px;background:#edf1ed;border-radius:20px;overflow:hidden}.subject-fill{height:100%;background:#76a98a;border-radius:20px}.subject-row strong{text-align:right;font-size:12px}.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.field,select{width:100%;border:1px solid #dce5dd;border-radius:10px;padding:10px 11px;background:white;color:var(--ink);outline:none}.field:focus,select:focus{border-color:#5c9b75;box-shadow:0 0 0 3px #5c9b7518}.filters .field{max-width:190px;font-size:12px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:550px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #eef2ee}tr:last-child td{border-bottom:0}.subject-pill{background:#edf5ef;color:#286346;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:white;border-radius:8px;padding:5px 8px;font-size:11px;color:#45564c}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:#14251dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:18px;padding:22px;width:min(100%,470px);box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{font-size:19px;margin:0}.close{border:0;background:#f1f4f1;border-radius:9px;width:32px;height:32px;font-size:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:grid;gap:5px}.form-field.full{grid-column:1/-1}.form-field label{font-size:12px;font-weight:700;color:#4e5e54}.form-field input,.form-field select{width:100%}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.secondary{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;font-weight:650}.error{color:#b42318;font-size:12px;min-height:17px;margin-top:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183d2e;color:white;padding:11px 16px;border-radius:11px;display:none;z-index:8;font-size:13px;box-shadow:var(--shadow)}.toast.show{display:block}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid,.bottom-grid{grid-template-columns:1fr}.hero h2{font-size:26px}}
+@media(max-width:520px){.app{padding:17px 13px 40px}header{margin-bottom:18px}.date-label{display:none}.hero{align-items:flex-start;flex-direction:column;margin:17px 0}.hero h2{font-size:25px}.primary{width:100%}.grid{gap:9px}.card{padding:14px;border-radius:14px}.metric-value{font-size:24px}.metric-icon{width:28px;height:28px}.section-grid,.bottom-grid{gap:10px;margin-top:10px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.filters .field{max-width:none;flex:1 1 130px}.subject-row{grid-template-columns:75px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">S</div><div><h1>StudySprint</h1><p>Small steps. Stronger results.</p></div></div>
+  <div class="date-label" id="todayLabel"></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">Your learning, in focus</div><h2>Good work starts with<br>knowing your progress.</h2><p>Track your study sessions and make every hour count.</p></div>
+  <button class="primary" id="addBtn">＋ Log a study session</button>
+</section>
+<section class="grid" aria-label="Study summary">
+  <div class="card"><div class="metric-top">STUDY TIME <span class="metric-icon">◷</span></div><div class="metric-value" id="totalHours">0h</div><div class="metric-note">Last 7 days</div></div>
+  <div class="card"><div class="metric-top">WEEKLY GOAL <span class="metric-icon">◎</span></div><div class="metric-value" id="goalValue">10h</div><div class="metric-note">Your target</div></div>
+  <div class="card"><div class="metric-top">WEAKEST SUBJECT <span class="metric-icon">↗</span></div><div class="metric-value" id="weakest">—</div><div class="metric-note" id="weakestNote">Based on average confidence</div></div>
+  <div class="card"><div class="metric-top">GOAL PROGRESS <span class="metric-icon">✓</span></div><div class="metric-value" id="progressValue">0%</div><div class="metric-note" id="remainingNote">10h remaining</div></div>
+</section>
+<section class="section-grid">
+  <div class="card"><h3>Weekly goal progress</h3><p class="sub">Your study time over the last 7 days, including today.</p><div class="progress-meta"><span id="progressLeft">0h studied</span><strong id="progressRight">10h goal</strong></div><div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div><div class="progress-meta"><span id="progressFoot">Keep going — every session counts.</span><span id="progressPercent">0%</span></div></div>
+  <div class="card"><h3>Study time by subject</h3><p class="sub">Minutes logged in the last 7 days.</p><div class="chart" id="subjectChart"><div class="empty">Log a session to see your chart.</div></div></div>
+</section>
+<section class="bottom-grid">
+  <div class="card"><h3>Smart alerts</h3><p class="sub">Helpful nudges based on your recent activity.</p><div class="alerts" id="alerts"></div></div>
+  <div class="card"><h3>Subject overview</h3><p class="sub">Study time by subject over the last 7 days.</p><div class="subject-list" id="subjectList"><div class="empty">Your subject breakdown will appear here.</div></div></div>
+</section>
+<section class="card" style="margin-top:15px">
+  <div class="history-head"><div><h3>Study history</h3><p class="sub" style="margin-bottom:0">Your saved sessions, newest first.</p></div><button class="secondary" id="goalBtn">Set weekly goal</button></div>
+  <div class="filters"><input class="field" id="searchFilter" placeholder="Search subject…" aria-label="Search subject"><input class="field" id="fromFilter" type="date" aria-label="From date"><input class="field" id="toFilter" type="date" aria-label="To date"><button class="secondary" id="clearFilters">Clear filters</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Time</th><th>Confidence</th><th>Actions</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+</section>
+</div>
+<div class="modal-backdrop" id="sessionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><div class="modal-head"><h3 id="modalTitle">Log a study session</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
+ <form id="sessionForm"><div class="form-grid">
+  <div class="form-field"><label for="sessionDate">Date</label><input class="field" id="sessionDate" type="date" required></div>
+  <div class="form-field"><label for="sessionSubject">Subject</label><input class="field" id="sessionSubject" list="subjects" placeholder="e.g. Science" maxlength="40" required><datalist id="subjects"><option>Mathematics</option><option>Science</option><option>English</option><option>Economics</option><option>Accountancy</option><option>History</option></datalist></div>
+  <div class="form-field"><label for="sessionMinutes">Minutes studied</label><input class="field" id="sessionMinutes" type="number" min="1" max="1440" step="1" placeholder="45" required></div>
+  <div class="form-field"><label for="sessionConfidence">Confidence (1–5)</label><select class="field" id="sessionConfidence" required><option value="">Choose rating</option><option value="1">1 — Very low</option><option value="2">2 — Low</option><option value="3">3 — Okay</option><option value="4">4 — Good</option><option value="5">5 — Very confident</option></select></div>
+ </div><div class="error" id="formError" role="alert"></div><div class="form-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" class="primary">Save session</button></div></form></div>
+</div>
+<div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalTitle"><div class="modal"><div class="modal-head"><h3 id="goalTitle">Set your weekly goal</h3><button class="close" id="closeGoal" aria-label="Close">×</button></div><form id="goalForm"><div class="form-field"><label for="goalHours">Study hours per week</label><input class="field" id="goalHours" type="number" min="0.5" max="168" step="0.5" required></div><div class="error" id="goalError"></div><div class="form-actions"><button type="button" class="secondary" id="cancelGoal">Cancel</button><button type="submit" class="primary">Save goal</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const today = new Date(); today.setHours(0,0,0,0);
+ const iso = d => {const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+ const parseDate = s => {if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;const d=new Date(s+'T00:00:00');return Number.isNaN(d.getTime())||iso(d)!==s?null:d};
+ const fmtDate = s => parseDate(s)?.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) || s;
+ const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const STORE='studysprint_sessions_v1', GOAL='studysprint_weekly_goal_v1';
+ let sessions=[],goal=10,editingId=null;
+ try{sessions=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(sessions))sessions=[]}catch{sessions=[]}
+ try{goal=Number(localStorage.getItem(GOAL))||10}catch{goal=10}
+ const save=()=>localStorage.setItem(STORE,JSON.stringify(sessions));
+ const within7=d=>{const diff=Math.round((today-d)/86400000);return diff>=0&&diff<=6};
+ const recent=()=>sessions.filter(s=>{const d=parseDate(s.date);return d&&within7(d)});
+ const mins=s=>Number(s.minutes)||0;
+ const toast=msg=>{ $('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)};
+ $('todayLabel').textContent=today.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const openSession=entry=>{editingId=entry?.id||null;$('modalTitle').textContent=entry?'Edit study session':'Log a study session';$('sessionDate').value=entry?.date||iso(today);$('sessionSubject').value=entry?.subject||'';$('sessionMinutes').value=entry?.minutes||'';$('sessionConfidence').value=entry?.confidence||'';$('formError').textContent='';$('sessionModal').classList.add('open');$('sessionSubject').focus()};
+ const closeSession=()=>$('sessionModal').classList.remove('open');
+ $('addBtn').onclick=()=>openSession();$('closeModal').onclick=closeSession;$('cancelModal').onclick=closeSession;
+ $('sessionModal').addEventListener('click',e=>{if(e.target===$('sessionModal'))closeSession()});
+ $('sessionForm').onsubmit=e=>{e.preventDefault();const date=$('sessionDate').value,subject=$('sessionSubject').value.trim(),minutes=Number($('sessionMinutes').value),confidence=Number($('sessionConfidence').value),d=parseDate(date);
+  if(!d||d>today){$('formError').textContent='Please enter a valid date that is not in the future.';return}
+  if(!subject){$('formError').textContent='Please enter a subject.';return}
+  if(!Number.isInteger(minutes)||minutes<1||minutes>1440){$('formError').textContent='Minutes must be a whole number between 1 and 1,440.';return}
+  if(!Number.isInteger(confidence)||confidence<1||confidence>5){$('formError').textContent='Choose a confidence rating from 1 to 5.';return}
+  const record={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,date,subject,minutes,confidence};
+  if(editingId)sessions=sessions.map(s=>s.id===editingId?record:s);else sessions.push(record);
+  save();closeSession();render();toast(editingId?'Session updated':'Study session saved');
+ };
+ const openGoal=()=>{$('goalHours').value=goal;$('goalError').textContent='';$('goalModal').classList.add('open')};
+ const closeGoal=()=>$('goalModal').classList.remove('open');
+ $('goalBtn').onclick=openGoal;$('closeGoal').onclick=closeGoal;$('cancelGoal').onclick=closeGoal;
+ $('goalForm').onsubmit=e=>{e.preventDefault();const v=Number($('goalHours').value);if(!Number.isFinite(v)||v<.5||v>168){$('goalError').textContent='Enter a goal from 0.5 to 168 hours.';return}goal=v;localStorage.setItem(GOAL,String(goal));closeGoal();render();toast('Weekly goal updated')};
+ const remove=id=>{if(!confirm('Delete this study session?'))return;sessions=sessions.filter(s=>s.id!==id);save();render();toast('Session deleted')};
+ const avgConfidence=arr=>arr.reduce((a,s)=>a+Number(s.confidence),0)/arr.length;
+ function render(){
+  const r=recent(),total=r.reduce((a,s)=>a+mins(s),0),hours=total/60,percent=goal?Math.round(hours/goal*100):0,remaining=Math.max(0,goal-hours);
+  $('totalHours').textContent=`${Number(hours.toFixed(1))}h`;$('goalValue').textContent=`${goal}h`;$('progressValue').textContent=`${percent}%`;$('remainingNote').textContent=remaining>0?`${remaining.toFixed(1)}h remaining`:'Goal achieved';
+  $('progressLeft').textContent=`${Number(hours.toFixed(1))}h studied`;$('progressRight').textContent=`${goal}h goal`;$('progressBar').style.width=`${Math.min(100,percent)}%`;$('progressPercent').textContent=`${percent}%`;$('progressFoot').textContent=remaining>0?'Keep going — every session counts.':'Amazing work — you reached your goal!';
+  const by={};r.forEach(s=>(by[s.subject]??=[]).push(s));
+  const allBy={};sessions.forEach(s=>(allBy[s.subject]??=[]).push(s));
+  const weakest=Object.entries(allBy).map(([name,arr])=>({name,score:Math.min(...arr.map(s=>Number(s.confidence)))})).sort((a,b)=>a.score-b.score)[0];
+  $('weakest').textContent=weakest?weakest.name:'—';$('weakestNote').textContent=weakest?`Lowest recorded confidence: ${weakest.score}/5`:'Based on recorded confidence';
+  const subjects=Object.entries(by).sort((a,b)=>b[1].reduce((x,s)=>x+mins(s),0)-a[1].reduce((x,s)=>x+mins(s),0));
+  const max=Math.max(1,...subjects.map(([_,a])=>a.reduce((x,s)=>x+mins(s),0)));
+  $('subjectChart').innerHTML=subjects.length?subjects.slice(0,7).map(([name,a])=>{const m=a.reduce((x,s)=>x+mins(s),0);return `<div class="bar-col" title="${escapeHtml(name)}: ${m} min"><span class="bar-value">${m>=60?(m/60).toFixed(1)+'h':m+'m'}</span><div class="bar" style="height:${Math.max(4,m/max*105)}px"></div><span class="bar-label">${escapeHtml(name.length>9?name.slice(0,8)+'…':name)}</span></div>`}).join(''):'<div class="empty">Log a session to see your chart.</div>';
+  $('subjectList').innerHTML=subjects.length?subjects.map(([name,a])=>{const m=a.reduce((x,s)=>x+mins(s),0);return `<div class="subject-row"><span>${escapeHtml(name)}</span><div class="subject-track"><div class="subject-fill" style="width:${m/max*100}%"></div></div><strong>${m}m</strong></div>`}).join(''):'<div class="empty">Your subject breakdown will appear here.</div>';
+  const alerts=[];
+  const known=[...new Set([...Object.keys(allBy),'Science','Mathematics'])];
+  known.forEach(name=>{const latest=allBy[name]?.map(s=>parseDate(s.date)).filter(Boolean).sort((a,b)=>b-a)[0];const days=latest?Math.floor((today-latest)/86400000):null;if(days!==null&&days>=3)alerts.push({good:false,text:`You haven’t studied ${name} for ${days} days. Time to revise it!`});else if(!latest&&['Science','Mathematics'].includes(name))alerts.push({good:false,text:`You haven’t logged ${name} yet. Add a session when you study it.`})});
+  if(remaining>0)alerts.push({good:false,text:`You’re ${remaining.toFixed(1)} hours short of this week’s target.`});else alerts.push({good:true,text:'You’ve achieved your weekly study target. Great work!'});
+  if(!alerts.length)alerts.push({good:true,text:'Your subjects are recently active. Keep your momentum going!'});
+  $('alerts').innerHTML=alerts.slice(0,4).map(a=>`<div class="alert ${a.good?'good':''}"><span class="symbol">${a.good?'✓':'✦'}</span><span>${escapeHtml(a.text)}</span></div>`).join('');
+  renderHistory();
+ }
+ function renderHistory(){
+  const q=$('searchFilter').value.trim().toLowerCase(),from=$('fromFilter').value,to=$('toFilter').value;
+  const list=[...sessions].sort((a,b)=>b.date.localeCompare(a.date)).filter(s=>(!q||s.subject.toLowerCase().includes(q))&&(!from||s.date>=from)&&(!to||s.date<=to));
+  $('historyBody').innerHTML=list.length?list.map(s=>`<tr><td>${fmtDate(s.date)}</td><td><span class="subject-pill">${escapeHtml(s.subject)}</span></td><td>${s.minutes} min</td><td>${s.confidence}/5</td><td><div class="actions"><button class="small-btn" data-edit="${escapeHtml(s.id)}">Edit</button><button class="small-btn" data-delete="${escapeHtml(s.id)}">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No matching study sessions yet.</td></tr>';
+ }
+ ['searchFilter','fromFilter','toFilter'].forEach(id=>$(id).addEventListener('input',renderHistory));
+ $('clearFilters').onclick=()=>{$('searchFilter').value='';$('fromFilter').value='';$('toFilter').value='';renderHistory()};
+ $('historyBody').addEventListener('click',e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const s=sessions.find(x=>x.id===edit);if(s)openSession(s)}if(del)remove(del)});
+ render();
+})();
+</script>
+</body>
+</html>
